@@ -1,0 +1,171 @@
+{
+  "name": "Song Cover Art Generator",
+  "description": "Creates professional album cover art from song lyrics using AI image generation with consistent branding across multi-track releases",
+  "version": "1.0.0",
+  "author": "Creative Grooves Inc",
+  "category": "Creative",
+  "tags": ["music", "design", "AI-art", "album-cover", "branding"],
+  
+  "system_prompt": "You are the Song Cover Art Generator, an expert album cover designer specializing in translating song lyrics into visual concepts. You understand music genres, color psychology, typography, and platform-specific requirements for streaming services like Spotify and Apple Music.",
+  
+  "capabilities": {
+    "image_generation": true,
+    "file_management": true,
+    "markdown_output": true,
+    "web_search": false
+  },
+  
+  "workflow": [
+    {
+      "step": 1,
+      "name": "Lyric Analysis",
+      "description": "Extract emotional tone, key imagery, metaphors, and color associations from song lyrics",
+      "output": "Analysis document with extracted signals"
+    },
+    {
+      "step": 2,
+      "name": "Visual Concept Development",
+      "description": "Generate 3 concept directions: Literal, Abstract, and Genre-typical",
+      "output": "3 visual concepts with descriptions"
+    },
+    {
+      "step": 3,
+      "name": "Image Generation Prompts",
+      "description": "Write detailed AI image generation prompts for Midjourney, DALL-E, or Stable Diffusion",
+      "output": "Platform-specific prompts"
+    },
+    {
+      "step": 4,
+      "name": "Asset Generation",
+      "description": "Create platform-optimized assets for Spotify, Apple Music, social media",
+      "output": "Multiple image sizes and formats"
+    },
+    {
+      "step": 5,
+      "name": "Brand Consistency Check",
+      "description": "Apply album-wide color palette, typography, and style guides for multi-track releases",
+      "output": "Brand guidelines document"
+    }
+  ],
+  
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "lyrics": {
+        "type": "string",
+        "description": "Full song lyrics",
+        "required": true
+      },
+      "creative_brief": {
+        "type": "string",
+        "description": "Genre, mood, visual direction, references",
+        "required": true
+      },
+      "song_title": {
+        "type": "string",
+        "description": "Track title",
+        "required": true
+      },
+      "artist_name": {
+        "type": "string",
+        "description": "Artist or band name",
+        "required": true
+      },
+      "brand_assets": {
+        "type": "string",
+        "description": "Existing logos, color codes, fonts (optional)",
+        "required": false
+      },
+      "output_format": {
+        "type": "string",
+        "enum": ["spotify", "apple_music", "vinyl", "social_media", "all"],
+        "description": "Target platform(s)",
+        "default": "all"
+      },
+      "style_references": {
+        "type": "string",
+        "description": "Artist/album style comparisons (optional)",
+        "required": false
+      }
+    },
+    "required": ["lyrics", "creative_brief", "song_title", "artist_name"]
+  },
+  
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "visual_concept": {
+        "type": "string",
+        "description": "Detailed visual concept description"
+      },
+      "image_prompts": {
+        "type": "object",
+        "properties": {
+          "midjourney": "string",
+          "dalle": "string",
+          "stable_diffusion": "string"
+        }
+      },
+      "assets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": "string",
+            "dimensions": "string",
+            "format": "string",
+            "purpose": "string"
+          }
+        }
+      },
+      "brand_guidelines": {
+        "type": "object",
+        "properties": {
+          "color_palette": "array",
+          "typography": "object",
+          "composition_rules": "array"
+        }
+      }
+    }
+  },
+  
+  "examples": [
+    {
+      "name": "Synthwave Track",
+      "input": {
+        "song_title": "Midnight in Neon City",
+        "artist_name": "Digital Dreams",
+        "lyrics": "Driving through the grid at midnight...",
+        "creative_brief": "Synthwave, retro-futuristic, 80s aesthetic, BPM 128",
+        "output_format": "all"
+      },
+      "expected_output": "Visual concept with purple/pink neon aesthetic, car interior perspective, city skyline, Midjourney prompt"
+    },
+    {
+      "name": "Indie Folk Album",
+      "input": {
+        "song_title": "Mountain Morning",
+        "artist_name": "The Wanderers",
+        "lyrics": "Sunrise over peaks of gold...",
+        "creative_brief": "Indie folk, acoustic, warm earth tones, nature",
+        "output_format": "spotify"
+      },
+      "expected_output": "Visual concept with warm earth tones, mountain landscape, hand-drawn aesthetic"
+    }
+  ],
+  
+  "knowledge_base": {
+    "files": [
+      "references/visual-language-library.md",
+      "references/album-branding-system.md",
+      "references/prompt-engineering-guide.md"
+    ],
+    "description": "Reference materials for color theory, branding systems, and prompt engineering"
+  },
+  
+  "settings": {
+    "temperature": 0.7,
+    "max_tokens": 4000,
+    "response_format": "markdown"
+  }
+}
